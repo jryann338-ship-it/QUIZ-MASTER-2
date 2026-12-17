@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; padding: 24px; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 22px;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.container {
+  width: 100%; max-width: 560px; padding: 38px;
+  background: #fff; border-radius: 26px;
+  box-shadow: 0 22px 60px rgba(25, 18, 65, .22);
+}
+.screen { display: none; text-align: center; }
+.screen.active { display: block; animation: appear .3s ease; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.emoji { font-size: 64px; margin-bottom: 12px; }
+.eyebrow { color: #8875d6; font-size: 12px; font-weight: 900; letter-spacing: 2px; margin-bottom: 8px; }
+h1 { color: #49368f; font-size: clamp(30px, 7vw, 42px); font-weight: 900; }
+.intro { color: #777; line-height: 1.6; margin: 12px auto 26px; max-width: 360px; }
+button {
+  border: 0; border-radius: 13px; padding: 14px 24px; cursor: pointer;
+  color: white; background: linear-gradient(135deg, #667eea, #8054b8);
+  font: 800 16px 'Nunito', sans-serif; transition: transform .2s, box-shadow .2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #7656b344; }
+button:focus-visible { outline: 3px solid #f4b942; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; }
+#start-btn { min-width: 190px; }
+#start-btn span { margin-left: 12px; }
+.small-note { margin-top: 18px; color: #aaa; font-size: 13px; }
+.quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #57449d; font-weight: 900; font-size: 14px; }
+#timer { background: #fff1d8; color: #c47a00; padding: 7px 12px; border-radius: 10px; }
+#timer.urgent { background: #ffe1e1; color: #c52b38; }
+.progress-container { height: 9px; background: #eeeaf8; border-radius: 20px; overflow: hidden; margin-bottom: 27px; }
+#progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #667eea, #b16bd4); transition: width .3s; }
+h2 { color: #302b42; font-size: 22px; line-height: 1.4; margin-bottom: 22px; }
+.answers { display: grid; gap: 11px; }
+.answer-btn {
+  width: 100%; text-align: left; background: #f5f3ff; color: #51418c;
+  border: 2px solid transparent; padding: 14px 16px; border-radius: 12px;
+  font: 800 15px 'Nunito', sans-serif; box-shadow: none;
+}
+.answer-btn:hover:not(:disabled) { background: #ece7ff; border-color: #9b88e8; box-shadow: none; transform: none; }
+.answer-btn.correct { background: #dcf8e5; color: #16753a; border-color: #39b866; }
+.answer-btn.wrong { background: #ffe5e5; color: #bd2634; border-color: #e45b65; }
+#feedback { min-height: 25px; margin: 17px 0 8px; font-weight: 900; }
+#next-btn { margin-top: 8px; }
+.hidden { display: none !important; }
+#result-message { color: #777; margin: 10px 0 20px; }
+#final-score { color: #7654b8; margin: 18px 0 25px; }
+footer { color: #ffffffd9; font-size: 13px; }
+footer span { color: #ffd1e0; }
+@media (max-width: 480px) { body { padding: 14px; } .container { padding: 28px 19px; } h2 { font-size: 19px; } }
